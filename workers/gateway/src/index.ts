@@ -102,6 +102,7 @@ const BINDINGS = {
   attendance: "ATTENDANCE",
   inventory: "INVENTORY",
   schedule: "SCHEDULE",
+  network: "NETWORK",
 } as const satisfies Record<Worker, string>;
 
 /** Headers only the gateway sets. */
@@ -337,7 +338,7 @@ function notEnabled(request: Request, app: Worker, home: string): Response {
   if (!accept.includes("text/html")) {
     return Response.json({ error: message, code: "app_not_enabled" }, { status: 404 });
   }
-  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} isn't on</title><style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f6f7;color:#1a1a1a}@media (prefers-color-scheme:dark){body{background:#171717;color:#ededed}}main{max-width:28rem;padding:1.5rem;text-align:center}a{color:inherit}</style></head><body><main><h1>${message}</h1><p>A team admin can switch it on under Apps on the <a href="${home}/admin">team's admin pages</a>.</p><p><a href="${home}/">Back to the team's home</a></p></main></body></html>`;
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} isn't on</title><style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f6f7;color:#1a1a1a}@media (prefers-color-scheme:dark){body{background:#171717;color:#ededed}}main{max-width:28rem;padding:1.5rem;text-align:center}a{color:inherit}</style></head><body><main><h1>${message}</h1><p>A team admin can switch it on on the team's <a href="${home}/admin/apps">Manage Apps</a> page.</p><p><a href="${home}/">Back to the team's home</a></p></main></body></html>`;
   return new Response(body, {
     status: 404,
     headers: { "Content-Type": "text/html; charset=utf-8" },
@@ -397,22 +398,24 @@ export function fromLocalHost(hostname: string): string | null {
 }
 
 /** Local dev: each app's Vite dev server, which serves its pages (.dev-ports.json). */
-const DEV_APPS: Record<Worker, keyof typeof devPorts.apps> = {
+/** Each app's Vite dev server (Edge has no pages: the gateway sends them to Portal's Boxes). */
+const DEV_APPS: Record<Exclude<Worker, "edge">, keyof typeof devPorts.apps> = {
   platform: "platform",
   id: "g3id",
   portal: "portal",
   shop: "shop",
   pit: "pit",
   orders: "orders",
-  edge: "edge",
   scouting: "scouting",
   skillTree: "skill-tree",
   attendance: "attendance",
   inventory: "inventory",
   schedule: "schedule",
+  network: "network",
 };
 
 function devPage(request: Request, url: URL, app: Worker): Promise<Response> {
+  if (app === "edge") return Promise.resolve(json(404, "Edge has no pages."));
   const page = new URL(`${url.pathname}${url.search}`, devPorts.apps[DEV_APPS[app]].url);
   return fetch(new Request(page.toString(), request));
 }
@@ -485,6 +488,11 @@ export default {
         if (!platformCall) return moving(request);
         apps = "all";
       } else apps = found;
+    }
+    // Edge has no pages (docs/roadmap/edge.md): its address is only for boxes' API calls, and its
+    // Boxes page is in the team's home's admin.
+    if (target.app === "edge" && !isApiCall) {
+      return Response.redirect(`${homeOf(url, local)}/admin/boxes`, 302);
     }
     if (!appEnabled(apps, target.app)) return notEnabled(request, target.app, homeOf(url, local));
 

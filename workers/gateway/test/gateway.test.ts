@@ -19,6 +19,13 @@ const routed = async (url: string, init?: RequestInit) =>
   (await (await gateway(url, init)).json()) as Echo;
 
 describe("gateway", () => {
+  it("sends Edge's pages to the team home's Boxes page, and its API to Edge", async () => {
+    const page = await gateway(`${team(`${ours}-edge`)}/boxes`, { redirect: "manual" });
+    expect(page.status).toBe(302);
+    expect(page.headers.get("Location")).toBe(`${team(`${ours}`)}/admin/boxes`);
+    expect((await routed(`${team(`${ours}-edge`)}/api/agent/connect`)).app).toBe("EDGE");
+  });
+
   it("sends each app's address to its worker, page and /api alike", async () => {
     expect(await routed(`${team(`${ours}-orders`)}/lists/4?x=1`)).toMatchObject({
       app: "ORDERS",
@@ -264,7 +271,7 @@ describe("apps a team hasn't switched on", () => {
     expect(res.status).toBe(404);
     const page = await res.text();
     expect(page).toContain("Shop isn't switched on for this team.");
-    expect(page).toContain(`href="${team("4242")}/admin"`);
+    expect(page).toContain(`href="${team("4242")}/admin/apps"`);
   });
 
   it("answers their API, and calls to it from the team's other pages, with JSON", async () => {
