@@ -1,5 +1,9 @@
 # @g3/portal
 
+## 3.0.0
+
+No changes in this release.
+
 ## 2.8.0
 
 No changes in this release.

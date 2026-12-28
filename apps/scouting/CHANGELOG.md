@@ -1,5 +1,15 @@
 # @g3/scouting
 
+## 5.0.0
+
+### Patch Changes
+
+- Updated dependencies [81f795c]
+- Updated dependencies [73080a0]
+- Updated dependencies [341f03d]
+- Updated dependencies [a62c434]
+  - @g3/worker-scouting@5.0.0
+
 ## 4.1.1
 
 ### Patch Changes

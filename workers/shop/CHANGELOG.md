@@ -1,5 +1,24 @@
 # @g3/worker-shop
 
+## 6.0.0
+
+### Major Changes
+
+- a62c434: Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Minor Changes
+
+- febd175: Shop has one default printer, on whichever box: Make default on the Printers page chooses it, and Shop's print buttons always print there, saying so when its box isn't connected.
+- a25cb82: Printing and part lookup move to the apps that use them. Shop has a Print page and, from its Admin page, a Printers page to choose which edge boxes print and set up their printers; printing can run on several boxes. Orders' Admin page chooses which boxes look up parts. Edge's Print and Printers pages are gone.
+
+### Patch Changes
+
+- 81f795c: An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- 73080a0: The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- 341f03d: Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- a54661c: A box chosen for printing installs CUPS by itself, so it no longer needs installing by hand.
+- 341f03d: Teams' stored secrets are only ever encrypted with a full-length key.
+
 ## 5.1.1
 
 ### Patch Changes

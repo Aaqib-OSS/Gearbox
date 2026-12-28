@@ -1,5 +1,98 @@
 # @g3/worker-platform
 
+## 6.0.0
+
+### Major Changes
+
+- a62c434: Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Minor Changes
+
+- 341f03d: Admins can add their team's own apps under External apps on Manage Apps; members find them on the home page and in the menu, and can see and remove the apps they allowed on their Account page.
+- 341f03d: Gearbox operators can switch off a team's external app from the console, with a reason: its address says Gearbox switched it off, its sign-in and box services stop, and the team's admins are told why and see it on Operator Access. Manage Apps marks external apps as an early beta.
+
+### Patch Changes
+
+- 81f795c: An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- 73080a0: The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- 475514f: Edge boxes can show a screen on each display: on a box's page, Displays chooses what each one shows (the box's status, any web address, or a screen a team's own app's box service offers), its rotation and its touchscreen. Each display says how it's going (showing, setting up, waiting or a problem, with what went wrong). On a box with a desktop, screens open as full-screen windows while someone is signed in.
+- a25cb82: Edge no longer has an app of its own. Switch edge boxes on on Integrations; then add and update them on the new Boxes page in your home's Admin. Edge's old address takes you there.
+- 7105203: G3 can add its own external app at extras.g3robotics.com.
+- 341f03d: A team's external apps can now use what their admins allowed: see the team's members, message members and post in the chosen channel on the team's chat, print and look up parts on the team's boxes.
+- 341f03d: A team's own apps can bring services for its edge boxes: admins approve what each asks to do and choose its boxes on a box's page. Boxes start running them once their agent supports it.
+- 341f03d: The docs have a page for teams building their own external app, under Reference.
+- 341f03d: The docs about external apps are hidden for now.
+- 341f03d: Only your team's members can open its external apps: Gearbox signs them in, asking once what the app gets, and tells the app who they are. Removing an app under Apps you allowed signs you out of it.
+- 341f03d: Your sign-in now only works on your team's own address, so no other page on Gearbox's domain can use it. Everyone signs in again once after this release, operators on the console too, and its Visitors page shows visits only.
+- 341f03d: Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- 341f03d: Signing in to a team's external app shows a turning gear while it goes back to the app, and no longer fails when it sends you back twice; adding an external app asks for its web address, with the rest of the address shown beside it.
+- 341f03d: Groundwork for external apps: the platform can keep a list of a team's own apps. Nothing adds to it yet.
+- 341f03d: External apps can ask for their team's names, colors, links and apps (`GET /connect/team`), to build a bar that matches the team's other apps.
+- a25cb82: A new app, Network: the shop network's data use by device and site, blocking, the shop drive and door sounds, with the boxes that run them chosen on its Admin page. Your team's history comes over from Edge by itself. Edge is now only for adding and updating boxes.
+- a25cb82: Network only records the sites each device uses once an admin switches on Record sites (on Controls); switching it off deletes them. The privacy policy and terms say so, and the Edge boxes guide lists what each service needs from a box.
+- 341f03d: ID can sign members in to their team's own external apps, after asking them once what each app will get.
+- a25cb82: A new Admin page has every admin page in one place, grouped by what it's for. Manage Apps moved to its own address under Admin.
+- 341f03d: Teams' stored secrets are only ever encrypted with a full-length key.
+- Updated dependencies [4a75e8a]
+- Updated dependencies [a25cb82]
+- Updated dependencies [341f03d]
+- Updated dependencies [81f795c]
+- Updated dependencies [81f795c]
+- Updated dependencies [b9bd6f8]
+- Updated dependencies [81f795c]
+- Updated dependencies [81f795c]
+- Updated dependencies [81f795c]
+- Updated dependencies [73080a0]
+- Updated dependencies [b9bd6f8]
+- Updated dependencies [7105203]
+- Updated dependencies [a25cb82]
+- Updated dependencies [475514f]
+- Updated dependencies [a25cb82]
+- Updated dependencies [a25cb82]
+- Updated dependencies [af84384]
+- Updated dependencies [a25cb82]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [341f03d]
+- Updated dependencies [a25cb82]
+- Updated dependencies [a25cb82]
+- Updated dependencies [341f03d]
+- Updated dependencies [a62c434]
+- Updated dependencies [af84384]
+- Updated dependencies [af84384]
+- Updated dependencies [af84384]
+- Updated dependencies [af84384]
+- Updated dependencies [a25cb82]
+- Updated dependencies [a25cb82]
+- Updated dependencies [af84384]
+- Updated dependencies [a54661c]
+- Updated dependencies [341f03d]
+- Updated dependencies [febd175]
+- Updated dependencies [a25cb82]
+  - @g3/worker-attendance@3.0.0
+  - @g3/worker-portal@3.0.0
+  - @g3/worker-edge@3.0.0
+  - @g3/worker-g3id@7.0.0
+  - @g3/worker-pit@5.0.0
+  - @g3/worker-shop@6.0.0
+  - @g3/worker-scouting@5.0.0
+  - @g3/worker-schedule@1.0.0
+  - @g3/worker-inventory@2.0.0
+  - @g3/worker-network@1.0.0
+  - @g3/worker-orders@3.0.0
+  - @g3/worker-skill-tree@3.0.0
+
 ## 5.1.0
 
 ### Minor Changes
