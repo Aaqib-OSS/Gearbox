@@ -21,17 +21,25 @@ export const site = {
 
   /**
    * The platform's domain: its public site and team sign-up at the domain itself, and every team's
-   * apps at <number>-<app>.<platform domain>, this file's team included (1648-orders.frcgearbox.com).
+   * apps at <number>.<platform domain>/<app>, this file's team included (1648.frcgearbox.com/orders).
    */
   platformDomain: "frcgearbox.com",
 
   /**
    * Staging (roadmap 0.2), deployed from `main`: every platform address with `suffix` on its first
-   * label, on `domain` (1648-orders-dev.g3robotics.com, its platform at dev.g3robotics.com). A
+   * label, on `domain` (1648-dev.g3robotics.com/orders, its platform at dev.g3robotics.com). A
    * domain apart from production's, so the two never share a cookie; the free certificate covers
    * it, since it's one level deep.
    */
   staging: { domain: "g3robotics.com", suffix: "-dev" },
+
+  /**
+   * Servers of the team's own external apps that are on `domain`, by exact name. Every other name
+   * on the platform's, staging's and the team's domains is refused as an external app's server,
+   * since it could lead back to the gateway: one here must never be a gateway route (G3 Extras is
+   * a Worker of its own, on a custom domain).
+   */
+  externalAppServers: ["extras.g3robotics.com"],
 
   /**
    * The public demo (roadmap Phase 5): a team anyone can use without an account, at its number's
@@ -56,6 +64,7 @@ export const site = {
     attendance: { web: "attendance" },
     inventory: { web: null },
     schedule: { web: null },
+    network: { web: null },
   },
 
   /** The team's public website, linked from the apps. */
@@ -84,7 +93,7 @@ export const site = {
      * The terms' "Last updated" date: the version a team owner accepts at sign-up or on the home
      * page, recorded with the team. Change it with every edit to the terms.
      */
-    termsVersion: "2026-11-11",
+    termsVersion: "2026-12-01",
     /**
      * The last material change (terms section 21): a team whose owner accepted an older version is
      * asked to accept the current one on the home page. Change it to `termsVersion` only for a

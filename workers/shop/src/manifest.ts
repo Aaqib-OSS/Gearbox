@@ -103,4 +103,19 @@ export const manifest = defineManifest({
     },
   ],
   plugins: [],
+  // What Shop runs on the team's edge boxes (docs/roadmap/edge.md, E.6): admins choose the boxes
+  // on Shop's Printers page.
+  services: [
+    {
+      name: "print",
+      label: "Printing",
+      summary: "Prints drawings and files on the printers connected to the box.",
+      bundle: "print",
+      boxes: "many",
+      // CUPS: the box installs it by itself (devices/edge-agent/src/core/packages.ts).
+      needs: [],
+      page: "/admin/printers",
+      options: [],
+    },
+  ],
 });

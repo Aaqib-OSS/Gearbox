@@ -5,6 +5,7 @@ import { newTeamId, teamUsers } from "@g3/testing/users";
 import { call, callAs, jsonAs } from "@g3/testing/worker";
 import { describe, expect, it } from "vitest";
 import { MAX_ASSETS, MAX_ASSET_BYTES, MAX_UPLOAD, bundledAsset } from "../src/advantagescope";
+import { setBoxes, uploadLog as uploadBoxLog } from "./boxes";
 
 // AdvantageScope Lite at /scope/: the team's settings, its match logs as AdvantageScope's log
 // folder, and the assets a mentor uploads.
@@ -223,53 +224,11 @@ async function text(res: Response) {
   ).text();
 }
 
-/** A match log uploaded by a paired downloader, as Pit's own tests do. */
+/** A match log uploaded by an edge box, as Pit's own tests do. */
 async function uploadLog(team: ReturnType<typeof teamUsers>, event: string, contents: string) {
-  const { code } = await jsonAs<{ code: string }>(
-    team.mentor,
-    "/downloaders/codes",
-    { method: "POST" },
-    201,
-  );
-  const paired = (await (
-    await call("/downloaders/pair", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Team-Id": team.teamId },
-      body: JSON.stringify({ code, name: "Pit laptop" }),
-    })
-  ).json()) as { key: string };
-  const auth = { Authorization: `Bearer ${paired.key}`, "X-Team-Id": team.teamId };
-  const gzipped = new Uint8Array(
-    await new Response(
-      new Blob([contents]).stream().pipeThrough(new CompressionStream("gzip")),
-    ).arrayBuffer(),
-  );
-  const log = (await (
-    await call("/downloader/logs", {
-      method: "POST",
-      headers: { ...auth, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        event,
-        name: "Qual-7",
-        matchType: "q",
-        matchNumber: 7,
-        size: gzipped.length,
-        rawSize: contents.length,
-      }),
-    })
-  ).json()) as { id: number };
-  const part = await (
-    await call(`/downloader/logs/${log.id}/parts/1`, {
-      method: "PUT",
-      headers: auth,
-      body: gzipped,
-    })
-  ).json();
-  await call(`/downloader/logs/${log.id}/complete`, {
-    method: "POST",
-    headers: { ...auth, "Content-Type": "application/json" },
-    body: JSON.stringify({ parts: [part] }),
-  });
+  const box = `box${crypto.randomUUID().slice(0, 8)}`;
+  await setBoxes(team.teamId, [{ id: box, name: "Cart box" }]);
+  await uploadBoxLog(team.teamId, box, { event, name: "Qual-7", matchNumber: 7, text: contents });
 }
 
 describe("settings", () => {
@@ -312,23 +271,23 @@ describe("settings", () => {
 
   it("sends a signed-out visitor to the team's sign-in, back to AdvantageScope only", async () => {
     const res = await call(
-      `/scope/sign-in?return=${encodeURIComponent("http://x.test/scope/?log=a_Qual-1.wpilog")}`,
+      `/scope/sign-in?return=${encodeURIComponent("http://x.test/pit/scope/?log=a_Qual-1.wpilog")}`,
       { headers: { "X-Team-Id": "frc4242" }, redirect: "manual" },
     );
     expect(res.status).toBe(302);
     const to = new URL(res.headers.get("Location") ?? "");
-    expect(to.hostname).toContain("4242-id");
-    expect(to.pathname).toBe("/login");
+    expect(to.hostname.split(".")[0]).toBe("4242");
+    expect(to.pathname).toBe("/id/login");
     const back = new URL(to.searchParams.get("redirect") ?? "");
-    expect(back.hostname).toContain("4242-pit");
-    expect(back.pathname + back.search).toBe("/scope/?log=a_Qual-1.wpilog");
+    expect(back.hostname.split(".")[0]).toBe("4242");
+    expect(back.pathname + back.search).toBe("/pit/scope/?log=a_Qual-1.wpilog");
 
     const elsewhere = await call(
       `/scope/sign-in?return=${encodeURIComponent("https://evil.test/steal")}`,
       { headers: { "X-Team-Id": "frc4242" }, redirect: "manual" },
     );
     const redirect = new URL(elsewhere.headers.get("Location") ?? "").searchParams.get("redirect");
-    expect(new URL(redirect ?? "").pathname).toBe("/scope/");
+    expect(new URL(redirect ?? "").pathname).toBe("/pit/scope/");
   });
 });
 
@@ -598,7 +557,7 @@ describe("built-in assets", () => {
       );
     },
   } as unknown as Fetcher;
-  const base = "https://1648-pit.example/scope/bundledAssets/Robot_Kit";
+  const base = "https://pit-1648.example/scope/bundledAssets/Robot_Kit";
 
   it("sends a model from its gzipped copy, and anything else as it is", async () => {
     files.set(

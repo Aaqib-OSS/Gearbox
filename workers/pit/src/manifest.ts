@@ -52,4 +52,40 @@ export const manifest = defineManifest({
     },
   ],
   plugins: [],
+  // On the team's edge boxes (Edge, docs/roadmap/pit-log-service.md): the match log downloader.
+  services: [
+    {
+      name: "logs",
+      label: "Match log downloader",
+      summary:
+        "Copies the robot's match logs when the box is on the robot's network, and uploads them to Pit.",
+      bundle: "pit-logs",
+      boxes: "many",
+      needs: ["two network links"],
+      page: "/admin",
+      options: [
+        {
+          key: "keepDays",
+          label: "Days to keep a log after upload",
+          help: "Logs leave the box this many days after Pit has them.",
+          env: "EDGE_KEEP_DAYS",
+          default: "14",
+        },
+      ],
+    },
+  ],
+  // For a box's display (Edge, docs/roadmap/edge.md E.12): signed in as the display, which only reads.
+  screens: [
+    {
+      name: "monitor",
+      label: "Monitor",
+      summary: "The next match, the queue, batteries and checklists, for the pit's screen.",
+      // Always full screen: no bar, no Full screen button.
+      source: { kind: "page", path: "/monitor?fullscreen" },
+      session: "display",
+      // Who's in the pit now (shared/in-the-pit.tsx).
+      reads: ["schedule"],
+      input: "none",
+    },
+  ],
 });

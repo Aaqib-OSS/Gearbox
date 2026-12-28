@@ -35,7 +35,7 @@ describe("API JSON size limit", () => {
   });
 
   it("leaves binary and multipart uploads for their route-specific limits", async () => {
-    const request = new Request("https://example.com/api/~pit/downloader/logs/1/parts/1", {
+    const request = new Request("https://example.com/pit/api/scope/assets", {
       method: "POST",
       body: new Uint8Array(3),
     });
@@ -43,11 +43,30 @@ describe("API JSON size limit", () => {
     expect((await request.arrayBuffer()).byteLength).toBe(3);
   });
 
+  it("leaves a match log's parts from an edge box (through Edge) for Pit's limit", async () => {
+    for (const path of [
+      "/edge/api/agent/services/pit:logs/out/uploads/12/parts/1",
+      "/edge/api/agent/services/pit%3Alogs/out/uploads/12/parts/4",
+    ]) {
+      const request = new Request(`https://example.com${path}`, {
+        method: "PUT",
+        body: new Uint8Array(MAX_API_BODY_BYTES + 1),
+      });
+      expect(await limitRequestBody(request)).toBe(request);
+    }
+    const other = new Request("https://example.com/edge/api/agent/services/pit:logs/out/status", {
+      method: "POST",
+      body: new Uint8Array(MAX_API_BODY_BYTES + 1),
+    });
+    expect(((await limitRequestBody(other)) as Response).status).toBe(413);
+  });
+
   it("leaves Scouting's image uploads, under its /scouting routes, for their own limits", async () => {
     for (const path of [
-      "/api/scouting/field-maps",
-      "/api/scouting/autos",
-      "/api/scouting/scouting-forms/form_1/submissions",
+      "/scouting/api/scouting/field-maps",
+      "/scouting/api/scouting/autos",
+      "/scouting/api/scouting/scouting-forms/form_1/submissions",
+      // An old address's call to another app, before it's redirected.
       "/api/~scouting/scouting/manual-schedule/extract",
     ]) {
       const request = new Request(`https://example.com${path}`, {
@@ -60,7 +79,7 @@ describe("API JSON size limit", () => {
 
   it("does not let a false content type bypass the ordinary endpoint limit", async () => {
     const result = await limitRequestBody(
-      new Request("https://example.com/api/~platform/signup", {
+      new Request("https://example.com/platform/api/signup", {
         method: "POST",
         headers: { "Content-Type": "multipart/form-data; boundary=pretend" },
         body: new Uint8Array(MAX_API_BODY_BYTES + 1),
