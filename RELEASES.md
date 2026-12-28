@@ -16,6 +16,223 @@ Each release of the whole platform, newest first, with the version of every app 
 
 <!-- releases -->
 
+## 2026.12.0 (2026-12-28)
+
+| App | Version |
+| --- | --- |
+| **G3ID** | **7.0.0** (was 6.1.0) |
+| **Portal** | **3.0.0** (was 2.8.0) |
+| **Platform** | **6.0.0** (was 5.1.0) |
+| **Shop** | **6.0.0** (was 5.1.1) |
+| **Pit** | **5.0.0** (was 4.1.0) |
+| **Orders** | **3.0.0** (was 2.5.0) |
+| **Edge** | **3.0.0** (was 2.5.0) |
+| **Edge agent** | **1.0.0** (was 0.7.0) |
+| **Scouting** | **5.0.0** (was 4.1.1) |
+| **Skill Tree** | **3.0.0** (was 2.3.1) |
+| **Attendance** | **3.0.0** (was 2.3.1) |
+| **Inventory** | **2.0.0** (was 1.3.1) |
+| **Schedule** | **1.0.0** (was 0.5.1) |
+| **Network** | **1.0.0** (was 0.1.0) |
+
+### G3ID 7.0.0
+
+- A box's display signs in with a link that works once, as the display itself rather than the admin who chose its screen, for 30 days at a time, then signs itself in again. Changing or clearing its screen, or removing the box, always signs it out first. Signed-in sessions stop working at once for a member who's turned away, and looking up a kiosk PIN is for mentors and admins only.
+- Signing in is safer on kiosks and box displays: neither can link a new sign-in to the account it's signed in as, a display stops working once the admin who chose its screen is no longer an admin, and a display's sign-in address is no longer shown on the box's page or readable by other programs on the box.
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- A box's display that stops showing its screen says why (the admin who chose it is no longer an admin, the app is switched off, or its screen changed), and the box's page shows "Signed out" with the admin's name until another admin saves it again.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Messages an external app sends in your team's chat start with a small line saying they come from an external app, in place of the app's name.
+- A team's external apps can now use what their admins allowed: see the team's members, message members and post in the chosen channel on the team's chat, print and look up parts on the team's boxes.
+- A team's own apps can bring services for its edge boxes: admins approve what each asks to do and choose its boxes on a box's page. Boxes start running them once their agent supports it.
+- Only your team's members can open its external apps: Gearbox signs them in, asking once what the app gets, and tells the app who they are. Removing an app under Apps you allowed signs you out of it.
+- Your team's external apps are in Appearance's Apps grid order, so you can put their tiles anywhere on your home; the All Apps menu follows the same order.
+- Your sign-in now only works on your team's own address, so no other page on Gearbox's domain can use it. Everyone signs in again once after this release, operators on the console too, and its Visitors page shows visits only.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Signing in to a team's external app shows a turning gear while it goes back to the app, and no longer fails when it sends you back twice; adding an external app asks for its web address, with the rest of the address shown beside it.
+- Admins can add their team's own apps under External apps on Manage Apps; members find them on the home page and in the menu, and can see and remove the apps they allowed on their Account page.
+- Gearbox operators can switch off a team's external app from the console, with a reason: its address says Gearbox switched it off, its sign-in and box services stop, and the team's admins are told why and see it on Operator Access. Manage Apps marks external apps as an early beta.
+- External apps can ask for their team's names, colors, links and apps (`GET /connect/team`), to build a bar that matches the team's other apps.
+- ID can sign members in to their team's own external apps, after asking them once what each app will get.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- Teams' stored secrets are only ever encrypted with a full-length key.
+
+### Portal 3.0.0
+
+- Each edge box has its own page, opened from Boxes, where you choose which services it runs and their options. The Boxes list is now a summary of each box.
+- A box's page lists the services running on it by name, with their app, instead of the box's own names for them.
+- On a box with a desktop, a display's settings no longer offer Rotation or Touchscreen, which the desktop sets itself, and say to set them in its display settings.
+- A box's display signs in with a link that works once, as the display itself rather than the admin who chose its screen, for 30 days at a time, then signs itself in again. Changing or clearing its screen, or removing the box, always signs it out first. Signed-in sessions stop working at once for a member who's turned away, and looking up a kiosk PIN is for mentors and admins only.
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- A box's display that stops showing its screen says why (the admin who chose it is no longer an admin, the app is switched off, or its screen changed), and the box's page shows "Signed out" with the admin's name until another admin saves it again.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Door sounds have left Gearbox: Network no longer has Door Sounds or Suggest a sound, and boxes stop running the door sounds service. G3 runs them from its own external app now.
+- Edge and Network say they're in beta, in a shorter, yellow notice.
+- Edge boxes can show a screen on each display: on a box's page, Displays chooses what each one shows (the box's status, any web address, or a screen a team's own app's box service offers), its rotation and its touchscreen. Each display says how it's going (showing, setting up, waiting or a problem, with what went wrong). On a box with a desktop, screens open as full-screen windows while someone is signed in.
+- Edge no longer has an app of its own. Switch edge boxes on on Integrations; then add and update them on the new Boxes page in your home's Admin. Edge's old address takes you there.
+- Your team's external apps show their own icon on the home page, when the app has one.
+- A team's own apps can bring services for its edge boxes: admins approve what each asks to do and choose its boxes on a box's page. Boxes start running them once their agent supports it.
+- Only your team's members can open its external apps: Gearbox signs them in, asking once what the app gets, and tells the app who they are. Removing an app under Apps you allowed signs you out of it.
+- Your team's external apps are in Appearance's Apps grid order, so you can put their tiles anywhere on your home; the All Apps menu follows the same order.
+- Signing in to a team's external app shows a turning gear while it goes back to the app, and no longer fails when it sends you back twice; adding an external app asks for its web address, with the rest of the address shown beside it.
+- Admins can add their team's own apps under External apps on Manage Apps; members find them on the home page and in the menu, and can see and remove the apps they allowed on their Account page.
+- External apps get Gearbox's own top bar, so they change with it.
+- Gearbox operators can switch off a team's external app from the console, with a reason: its address says Gearbox switched it off, its sign-in and box services stop, and the team's admins are told why and see it on Operator Access. Manage Apps marks external apps as an early beta.
+- A new app, Network: the shop network's data use by device and site, blocking, the shop drive and door sounds, with the boxes that run them chosen on its Admin page. Your team's history comes over from Edge by itself. Edge is now only for adding and updating boxes.
+- Network only records the sites each device uses once an admin switches on Record sites (on Controls); switching it off deletes them. The privacy policy and terms say so, and the Edge boxes guide lists what each service needs from a box.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- A new Admin page has every admin page in one place, grouped by what it's for. Manage Apps moved to its own address under Admin.
+- The Integrations page links the edge box to Edge's new Boxes page.
+- A box's page says when a service needs two network connections.
+
+### Platform 6.0.0
+
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Edge boxes can show a screen on each display: on a box's page, Displays chooses what each one shows (the box's status, any web address, or a screen a team's own app's box service offers), its rotation and its touchscreen. Each display says how it's going (showing, setting up, waiting or a problem, with what went wrong). On a box with a desktop, screens open as full-screen windows while someone is signed in.
+- Edge no longer has an app of its own. Switch edge boxes on on Integrations; then add and update them on the new Boxes page in your home's Admin. Edge's old address takes you there.
+- G3 can add its own external app at extras.g3robotics.com.
+- A team's external apps can now use what their admins allowed: see the team's members, message members and post in the chosen channel on the team's chat, print and look up parts on the team's boxes.
+- A team's own apps can bring services for its edge boxes: admins approve what each asks to do and choose its boxes on a box's page. Boxes start running them once their agent supports it.
+- The docs have a page for teams building their own external app, under Reference.
+- The docs about external apps are hidden for now.
+- Only your team's members can open its external apps: Gearbox signs them in, asking once what the app gets, and tells the app who they are. Removing an app under Apps you allowed signs you out of it.
+- Your sign-in now only works on your team's own address, so no other page on Gearbox's domain can use it. Everyone signs in again once after this release, operators on the console too, and its Visitors page shows visits only.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Signing in to a team's external app shows a turning gear while it goes back to the app, and no longer fails when it sends you back twice; adding an external app asks for its web address, with the rest of the address shown beside it.
+- Admins can add their team's own apps under External apps on Manage Apps; members find them on the home page and in the menu, and can see and remove the apps they allowed on their Account page.
+- Groundwork for external apps: the platform can keep a list of a team's own apps. Nothing adds to it yet.
+- Gearbox operators can switch off a team's external app from the console, with a reason: its address says Gearbox switched it off, its sign-in and box services stop, and the team's admins are told why and see it on Operator Access. Manage Apps marks external apps as an early beta.
+- External apps can ask for their team's names, colors, links and apps (`GET /connect/team`), to build a bar that matches the team's other apps.
+- A new app, Network: the shop network's data use by device and site, blocking, the shop drive and door sounds, with the boxes that run them chosen on its Admin page. Your team's history comes over from Edge by itself. Edge is now only for adding and updating boxes.
+- Network only records the sites each device uses once an admin switches on Record sites (on Controls); switching it off deletes them. The privacy policy and terms say so, and the Edge boxes guide lists what each service needs from a box.
+- ID can sign members in to their team's own external apps, after asking them once what each app will get.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- A new Admin page has every admin page in one place, grouped by what it's for. Manage Apps moved to its own address under Admin.
+- Teams' stored secrets are only ever encrypted with a full-length key.
+
+### Shop 6.0.0
+
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- A box chosen for printing installs CUPS by itself, so it no longer needs installing by hand.
+- Teams' stored secrets are only ever encrypted with a full-length key.
+- Shop has one default printer, on whichever box: Make default on the Printers page chooses it, and Shop's print buttons always print there, saying so when its box isn't connected.
+- Printing and part lookup move to the apps that use them. Shop has a Print page and, from its Admin page, a Printers page to choose which edge boxes print and set up their printers; printing can run on several boxes. Orders' Admin page chooses which boxes look up parts. Edge's Print and Printers pages are gone.
+
+### Pit 5.0.0
+
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- Each card on Pit's Admin page has its own Save.
+- Admins choose the edge boxes that download match logs on Pit's Admin page instead of on Logs.
+- Logs' beta notice is shorter.
+- Match logs now come from the team's edge boxes running the Match log downloader, chosen on the Logs page. Pit log downloaders on laptops no longer pair or upload.
+
+### Orders 3.0.0
+
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- Teams' stored secrets are only ever encrypted with a full-length key.
+- Printing and part lookup move to the apps that use them. Shop has a Print page and, from its Admin page, a Printers page to choose which edge boxes print and set up their printers; printing can run on several boxes. Orders' Admin page chooses which boxes look up parts. Edge's Print and Printers pages are gone.
+
+### Edge 3.0.0
+
+- Each edge box has its own page, opened from Boxes, where you choose which services it runs and their options. The Boxes list is now a summary of each box.
+- A box's page lists the services running on it by name, with their app, instead of the box's own names for them.
+- A box's display signs in with a link that works once, as the display itself rather than the admin who chose its screen, for 30 days at a time, then signs itself in again. Changing or clearing its screen, or removing the box, always signs it out first. Signed-in sessions stop working at once for a member who's turned away, and looking up a kiosk PIN is for mentors and admins only.
+- A box's Displays list only offers a service's screen when that service can run on the box.
+- Signing in is safer on kiosks and box displays: neither can link a new sign-in to the account it's signed in as, a display stops working once the admin who chose its screen is no longer an admin, and a display's sign-in address is no longer shown on the box's page or readable by other programs on the box.
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- A box's display that stops showing its screen says why (the admin who chose it is no longer an admin, the app is switched off, or its screen changed), and the box's page shows "Signed out" with the admin's name until another admin saves it again.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Door sounds have left Gearbox: Network no longer has Door Sounds or Suggest a sound, and boxes stop running the door sounds service. G3 runs them from its own external app now.
+- Edge and Network say they're in beta, in a shorter, yellow notice.
+- Edge: choose which of your boxes run each service (network, printing, part lookup, the shop drive, door sounds), with its options, on Edge's new Services page. A box that seems to lack what a service needs is marked. The main box is gone: your team's main box keeps every service.
+- Edge boxes can show a screen on each display: on a box's page, Displays chooses what each one shows (the box's status, any web address, or a screen a team's own app's box service offers), its rotation and its touchscreen. Each display says how it's going (showing, setting up, waiting or a problem, with what went wrong). On a box with a desktop, screens open as full-screen windows while someone is signed in.
+- Edge no longer has an app of its own. Switch edge boxes on on Integrations; then add and update them on the new Boxes page in your home's Admin. Edge's old address takes you there.
+- Edge: add as many boxes as you like from the new Boxes page. One command on a blank box installs the agent and pairs it, an Update button keeps each box on the latest agent, and you choose which box is the main box that runs Edge's features.
+- Edge boxes can run Pit's Match log downloader. A service can ask for a box with two network connections.
+- Edge: each box runs its features (network, printing, part lookup, the drive, door sounds) as separate services that update on their own and go back to the last version if a new one keeps failing. The Boxes page shows each box's services and hardware.
+- A team's own apps can bring services for its edge boxes: admins approve what each asks to do and choose its boxes on a box's page. Boxes start running them once their agent supports it.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Edge boxes run your team's external apps' services, each apart from the rest of the box, as a user of its own with only the permissions an admin approved. Update a box to get it.
+- Gearbox operators can switch off a team's external app from the console, with a reason: its address says Gearbox switched it off, its sign-in and box services stop, and the team's admins are told why and see it on Operator Access. Manage Apps marks external apps as an early beta.
+- A new app, Network: the shop network's data use by device and site, blocking, the shop drive and door sounds, with the boxes that run them chosen on its Admin page. Your team's history comes over from Edge by itself. Edge is now only for adding and updating boxes.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- A box chosen for printing installs CUPS by itself, so it no longer needs installing by hand.
+- Printing and part lookup move to the apps that use them. Shop has a Print page and, from its Admin page, a Printers page to choose which edge boxes print and set up their printers; printing can run on several boxes. Orders' Admin page chooses which boxes look up parts. Edge's Print and Printers pages are gone.
+
+### Edge agent 1.0.0
+
+- A box's display signs in with a link that works once, as the display itself rather than the admin who chose its screen, for 30 days at a time, then signs itself in again. Changing or clearing its screen, or removing the box, always signs it out first. Signed-in sessions stop working at once for a member who's turned away, and looking up a kiosk PIN is for mentors and admins only.
+- Signing in is safer on kiosks and box displays: neither can link a new sign-in to the account it's signed in as, a display stops working once the admin who chose its screen is no longer an admin, and a display's sign-in address is no longer shown on the box's page or readable by other programs on the box.
+- Door sounds have left Gearbox: Network no longer has Door Sounds or Suggest a sound, and boxes stop running the door sounds service. G3 runs them from its own external app now.
+- An external app's box service can read the answers to its calls out when Gearbox compressed them.
+- A box set up with its old address can update itself again (Update said 401).
+- Edge: choose which of your boxes run each service (network, printing, part lookup, the shop drive, door sounds), with its options, on Edge's new Services page. A box that seems to lack what a service needs is marked. The main box is gone: your team's main box keeps every service.
+- Edge boxes can show a screen on each display: on a box's page, Displays chooses what each one shows (the box's status, any web address, or a screen a team's own app's box service offers), its rotation and its touchscreen. Each display says how it's going (showing, setting up, waiting or a problem, with what went wrong). On a box with a desktop, screens open as full-screen windows while someone is signed in.
+- Edge: add as many boxes as you like from the new Boxes page. One command on a blank box installs the agent and pairs it, an Update button keeps each box on the latest agent, and you choose which box is the main box that runs Edge's features.
+- Edge: each box runs its features (network, printing, part lookup, the drive, door sounds) as separate services that update on their own and go back to the last version if a new one keeps failing. The Boxes page shows each box's services and hardware.
+- Edge boxes run your team's external apps' services, each apart from the rest of the box, as a user of its own with only the permissions an admin approved. Update a box to get it.
+- A new app, Network: the shop network's data use by device and site, blocking, the shop drive and door sounds, with the boxes that run them chosen on its Admin page. Your team's history comes over from Edge by itself. Edge is now only for adding and updating boxes.
+- Network only records the sites each device uses once an admin switches on Record sites (on Controls); switching it off deletes them. The privacy policy and terms say so, and the Edge boxes guide lists what each service needs from a box.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- The match log downloader keeps the robot's network from taking the box's internet by itself, so the box's robot connection no longer needs setting up by hand.
+- Edge boxes can run Pit's match log downloader: on the robot's network, a box copies the robot's match logs and uploads them to Pit, keeping each on the box for 14 days after (a setting).
+- A box chosen for printing installs CUPS by itself, so it no longer needs installing by hand.
+- Printing and part lookup move to the apps that use them. Shop has a Print page and, from its Admin page, a Printers page to choose which edge boxes print and set up their printers; printing can run on several boxes. Orders' Admin page chooses which boxes look up parts. Edge's Print and Printers pages are gone.
+- A service switched off on a box no longer shows an old problem (such as a failed download) as Stopped, and a failed download says why when Edge gives a reason.
+
+### Scouting 5.0.0
+
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Skill Tree 3.0.0
+
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Attendance 3.0.0
+
+- Admins can sign in a member who can't scan the code, from the Admin page.
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Inventory 2.0.0
+
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Schedule 1.0.0
+
+- An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Network 1.0.0
+
+- The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- Door sounds have left Gearbox: Network no longer has Door Sounds or Suggest a sound, and boxes stop running the door sounds service. G3 runs them from its own external app now.
+- Edge and Network say they're in beta, in a shorter, yellow notice.
+- Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- A new app, Network: the shop network's data use by device and site, blocking, the shop drive and door sounds, with the boxes that run them chosen on its Admin page. Your team's history comes over from Edge by itself. Edge is now only for adding and updating boxes.
+- Network only records the sites each device uses once an admin switches on Record sites (on Controls); switching it off deletes them. The privacy policy and terms say so, and the Edge boxes guide lists what each service needs from a box.
+- Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
 ## 2026.11.4 (2026-11-27)
 
 | App | Version |

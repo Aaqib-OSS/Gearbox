@@ -1,5 +1,9 @@
 # @g3/orders
 
+## 3.0.0
+
+No changes in this release.
+
 ## 2.5.0
 
 No changes in this release.

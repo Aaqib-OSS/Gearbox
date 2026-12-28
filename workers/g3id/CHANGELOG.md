@@ -1,5 +1,35 @@
 # @g3/worker-g3id
 
+## 7.0.0
+
+### Major Changes
+
+- a62c434: Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+
+### Minor Changes
+
+- 81f795c: An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+- 341f03d: A team's external apps can now use what their admins allowed: see the team's members, message members and post in the chosen channel on the team's chat, print and look up parts on the team's boxes.
+- 341f03d: A team's own apps can bring services for its edge boxes: admins approve what each asks to do and choose its boxes on a box's page. Boxes start running them once their agent supports it.
+- 341f03d: Only your team's members can open its external apps: Gearbox signs them in, asking once what the app gets, and tells the app who they are. Removing an app under Apps you allowed signs you out of it.
+- 341f03d: Admins can add their team's own apps under External apps on Manage Apps; members find them on the home page and in the menu, and can see and remove the apps they allowed on their Account page.
+- 341f03d: Gearbox operators can switch off a team's external app from the console, with a reason: its address says Gearbox switched it off, its sign-in and box services stop, and the team's admins are told why and see it on Operator Access. Manage Apps marks external apps as an early beta.
+- 341f03d: External apps can ask for their team's names, colors, links and apps (`GET /connect/team`), to build a bar that matches the team's other apps.
+- 341f03d: ID can sign members in to their team's own external apps, after asking them once what each app will get.
+
+### Patch Changes
+
+- 81f795c: A box's display signs in with a link that works once, as the display itself rather than the admin who chose its screen, for 30 days at a time, then signs itself in again. Changing or clearing its screen, or removing the box, always signs it out first. Signed-in sessions stop working at once for a member who's turned away, and looking up a kiosk PIN is for mentors and admins only.
+- 81f795c: Signing in is safer on kiosks and box displays: neither can link a new sign-in to the account it's signed in as, a display stops working once the admin who chose its screen is no longer an admin, and a display's sign-in address is no longer shown on the box's page or readable by other programs on the box.
+- 81f795c: A box's display that stops showing its screen says why (the admin who chose it is no longer an admin, the app is switched off, or its screen changed), and the box's page shows "Signed out" with the admin's name until another admin saves it again.
+- 73080a0: The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- 341f03d: Messages an external app sends in your team's chat start with a small line saying they come from an external app, in place of the app's name.
+- 341f03d: Your team's external apps are in Appearance's Apps grid order, so you can put their tiles anywhere on your home; the All Apps menu follows the same order.
+- 341f03d: Your sign-in now only works on your team's own address, so no other page on Gearbox's domain can use it. Everyone signs in again once after this release, operators on the console too, and its Visitors page shows visits only.
+- 341f03d: Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- 341f03d: Signing in to a team's external app shows a turning gear while it goes back to the app, and no longer fails when it sends you back twice; adding an external app asks for its web address, with the rest of the address shown beside it.
+- 341f03d: Teams' stored secrets are only ever encrypted with a full-length key.
+
 ## 6.1.0
 
 ### Minor Changes

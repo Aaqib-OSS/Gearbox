@@ -1,5 +1,24 @@
 # @g3/worker-pit
 
+## 5.0.0
+
+### Major Changes
+
+- a62c434: Your team's apps are now all on your team's address, with the app's name after it: `1648.frcgearbox.com/orders` instead of `1648-orders.frcgearbox.com` (your team's home stays `1648.frcgearbox.com`). Old addresses show a page with the new one and a Continue button, which also brings along a kiosk's setup and any unsent scouting reports; update your bookmarks, and install Pit or Shop again from the new address. Admins: open each kiosk's old address once and press Continue, save Shop's Onshape settings once so its webhook moves, and update your edge boxes.
+- af84384: Match logs now come from the team's edge boxes running the Match log downloader, chosen on the Logs page. Pit log downloaders on laptops no longer pair or upload.
+
+### Minor Changes
+
+- 81f795c: An edge box's display can show Attendance's sign-in QR codes or Pit's Monitor: choose it under Displays on the box's page. The display signs itself in as the admin who chose it, but can only look, and only at the app it shows. Pit's Monitor stays full screen, with no bar or button, when its address ends in `?fullscreen`.
+
+### Patch Changes
+
+- 73080a0: The menu's "Need help?" link is now called Docs. Portal's guide to setting up an edge box from scratch is new, and Portal's external apps notice is shorter.
+- 341f03d: Pages outside your team's address and Gearbox's own, such as a team's own external app, can no longer call your team's apps while you're signed in.
+- af84384: Each card on Pit's Admin page has its own Save.
+- af84384: Admins choose the edge boxes that download match logs on Pit's Admin page instead of on Logs.
+- af84384: Logs' beta notice is shorter.
+
 ## 4.1.0
 
 ### Minor Changes
