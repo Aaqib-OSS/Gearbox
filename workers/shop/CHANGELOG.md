@@ -1,5 +1,11 @@
 # @g3/worker-shop
 
+## 6.0.1
+
+### Patch Changes
+
+- 322df8a: Fixed Shop and Pit opening the team's home instead of the app after the first visit.
+
 ## 6.0.0
 
 ### Major Changes

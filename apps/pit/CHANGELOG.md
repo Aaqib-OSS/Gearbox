@@ -1,5 +1,9 @@
 # @g3/pit
 
+## 5.0.1
+
+No changes in this release.
+
 ## 5.0.0
 
 No changes in this release.
