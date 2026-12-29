@@ -16,6 +16,41 @@ Each release of the whole platform, newest first, with the version of every app 
 
 <!-- releases -->
 
+## 2026.12.1 (2026-12-29)
+
+| App | Version |
+| --- | --- |
+| G3ID | 7.0.0 |
+| Portal | 3.0.0 |
+| **Platform** | **6.0.1** (was 6.0.0) |
+| **Shop** | **6.0.1** (was 6.0.0) |
+| **Pit** | **5.0.1** (was 5.0.0) |
+| Orders | 3.0.0 |
+| **Edge** | **3.0.1** (was 3.0.0) |
+| Edge agent | 1.0.0 |
+| Scouting | 5.0.0 |
+| Skill Tree | 3.0.0 |
+| Attendance | 3.0.0 |
+| Inventory | 2.0.0 |
+| Schedule | 1.0.0 |
+| Network | 1.0.0 |
+
+### Platform 6.0.1
+
+- Updated (no notes).
+
+### Shop 6.0.1
+
+- Fixed Shop and Pit opening the team's home instead of the app after the first visit.
+
+### Pit 5.0.1
+
+- Fixed Shop and Pit opening the team's home instead of the app after the first visit.
+
+### Edge 3.0.1
+
+- Updated (no notes).
+
 ## 2026.12.0 (2026-12-28)
 
 | App | Version |

@@ -1,5 +1,13 @@
 # @g3/worker-edge
 
+## 3.0.1
+
+### Patch Changes
+
+- Updated dependencies [322df8a]
+  - @g3/worker-shop@6.0.1
+  - @g3/worker-pit@5.0.1
+
 ## 3.0.0
 
 ### Major Changes
